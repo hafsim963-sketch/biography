@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عاصم حافظ عبده قائد - السيرة الذاتية التفاعلية</title>
+    
+    <!-- الخطوط -->
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Changa:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- مكتبات JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- مكتبات React -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        /* التصميم الجديد بالكامل */
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #564FD8;
+            --secondary: #FF6584;
+            --accent: #36D1DC;
+            --dark: #1A1A2E;
+            --darker: #0F0F1B;
+            --light: #F5F5F7;
+            --gray: #8A8A9D;
+            --success: #2ECC71;
+            --warning: #F39C12;
+            --gradient: linear-gradient(135deg, var(--primary), var(--accent));
+            --gradient-secondary: linear-gradient(135deg, var(--secondary), #FF8E53);
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Changa', 'El Messiri', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(108, 99, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 101, 132, 0.1) 0%, transparent 20%);
+            min-height: 100vh;
+        }
+
+        body[dir="ltr"] {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+
+        /* تصميم الجسيمات المتحركة في الخلفية */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        /* الحاوية الرئيسية */
+        .cv-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* شريط التنقل العائم */
+        .floating-nav {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .floating-nav.scrolled {
+            top: 20px;
+            padding: 10px 20px;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-link {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+            border-radius: 25px;
+        }
+
+        .nav-link:hover::before {
+            opacity: 1;
+        }
+
+        .nav-link:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            background: var(--gradient);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.6);
+        }
+
+        /* الهيدر الرئيسي */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 120px 0 80px;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-text {
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4); }
+            50% { box-shadow: 0 5px 25px rgba(108, 99, 255, 0.7); }
+            100% { box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4); }
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--light) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 40px;
+            max-width: 90%;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 5px 20px rgba(108, 99, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(108, 99, 255, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--glass-border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--glass);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+        }
+
+        .profile-orb {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                inset 0 0 50px rgba(255, 255, 255, 0.1),
+                0 0 80px rgba(108, 99, 255, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .profile-image {
+            width: 90%;
+            height: 90%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--darker);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .orb-ring {
+            position: absolute;
+            width: 110%;
+            height: 110%;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top: 2px solid var(--accent);
+            border-right: 2px solid var(--primary);
+            animation: spin 15s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .floating-element {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--accent);
+            box-shadow: var(--shadow);
+            animation: floatElement 8s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            top: 70%;
+            right: 10%;
+            animation-delay: 2s;
+            color: var(--secondary);
+        }
+
+        .floating-element:nth-child(3) {
+            bottom: 20%;
+            left: 5%;
+            animation-delay: 4s;
+            color: var(--primary);
+        }
+
+        @keyframes floatElement {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* الأقسام */
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--light) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* بطاقات المهارات */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .skill-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .skill-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .skill-level {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 3px;
+            transition: width 1.5s ease;
+        }
+
+        .skill-percent {
+            text-align: right;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* الجدول الزمني */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 3px;
+            background: var(--gradient);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            width: calc(50% - 40px);
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background: var(--gradient);
+            border-radius: 50%;
+            box-shadow: 0 0 0 5px var(--darker);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            left: -50px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            right: -50px;
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .timeline-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .timeline-subtitle {
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .timeline-description {
+            color: var(--gray);
+        }
+
+        /* معرض المشاريع */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-image {
+            height: 200px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .project-action {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .project-action:hover {
+            transform: scale(1.1);
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .project-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .project-tag {
+            background: rgba(108, 99, 255, 0.2);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* قسم الاتصال */
+        .contact-section {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 60px;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .contact-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .contact-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .contact-details h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .contact-details p {
+            color: var(--gray);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            font-size: 1.3rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--gradient);
+            transform: translateY(-5px);
+        }
+
+        /* التذييل */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 100px;
+            color: var(--gray);
+        }
+
+        /* تأثيرات الطباعة */
+        .pdf-generating {
+            cursor: wait;
+        }
+
+        .pdf-generating .floating-nav,
+        .pdf-generating .back-to-top {
+            display: none !important;
+        }
+
+        .pdf-notification {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--gradient);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+            z-index: 9999;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* التجاوب */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .profile-container {
+                width: 350px;
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+            
+            .hero-description {
+                max-width: 100%;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+            }
+            
+            .timeline::before {
+                right: 30px;
+            }
+            
+            .timeline-item {
+                flex-direction: row !important;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-right: 80px;
+            }
+            
+            .timeline-content::before {
+                right: -50px !important;
+                left: auto !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .floating-nav {
+                padding: 10px 15px;
+                gap: 10px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .profile-container {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .contact-section {
+                padding: 40px 25px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body id="body-tag" dir="rtl" lang="ar">
+    <div id="particles-js"></div>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // بيانات السيرة الذاتية
+        const data = {
+            ar: {
+                nav: {
+                    logo: "عاصم",
+                    links: [
+                        { name: "الرئيسية", href: "#home" },
+                        { name: "نبذة عني", href: "#about" },
+                        { name: "مهاراتي", href: "#skills" },
+                        { name: "خبراتي", href: "#experience" },
+                        { name: "مشاريعي", href: "#projects" },
+                        { name: "اتصل بي", href: "#contact" }
+                    ]
+                },
+                hero: {
+                    badge: "طالب تقنية معلومات",
+                    title: "عاصم حافظ عبده قائد",
+                    subtitle: "مطور واجهات أمامية | مصمم تجربة المستخدم",
+                    description: "أنا طالب متحمس لتقنية المعلومات، متخصص في تطوير الواجهات الأمامية وتصميم تجارب المستخدم. أسعى دائمًا لخلق حلول رقمية مبتكرة وجذابة.",
+                    stats: [
+                        { value: "2+", label: "سنوات خبرة" },
+                        { value: "15+", label: "مشروع مكتمل" },
+                        { value: "10+", label: "عميل راضٍ" }
+                    ]
+                },
+                about: {
+                    badge: "نبذة عني",
+                    title: "تعرف عليّ أكثر",
+                    subtitle: "شغوف بالتكنولوجيا والإبداع الرقمي",
+                    points: [
+                        "طالب في المستوى الثاني من تخصص **تقنية المعلومات** بجامعة الحكمه.",
+                        "أمتلك أساسيات قوية في HTML, CSS, JavaScript و **React**.",
+                        "أعمل على تطوير مهاراتي في تصميم تجربة المستخدم (UI/UX).",
+                        "أبحث عن فرص تدريب لتطوير قدراتي المهنية والمساهمة في مشاريع مبتكرة."
+                    ]
+                },
+                skills: {
+                    badge: "مهاراتي",
+                    title: "مجالات التخصص",
+                    subtitle: "المهارات والتقنيات التي أتقنها",
+                    items: [
+                        {
+                            title: "تطوير الواجهات الأمامية",
+                            description: "بناء واجهات ويب تفاعلية وجذابة باستخدام أحدث التقنيات.",
+                            level: 85,
+                            icon: "fa-code"
+                        },
+                        {
+                            title: "تصميم تجربة المستخدم",
+                            description: "تصميم واجهات مستخدم بديهية وجذابة تركز على تجربة المستخدم.",
+                            level: 75,
+                            icon: "fa-palette"
+                        },
+                        {
+                            title: "التطوير بلغة JavaScript",
+                            description: "كتابة كود نظيف وفعال باستخدام JavaScript ومكتباتها.",
+                            level: 80,
+                            icon: "fa-js"
+                        },
+                        {
+                            title: "التطوير باستخدام React",
+                            description: "بناء تطبيقات ويب تفاعلية باستخدام مكتبة React.",
+                            level: 70,
+                            icon: "fa-react"
+                        },
+                        {
+                            title: "التصميم المتجاوب",
+                            description: "ضمان تجربة مستخدم ممتازة على جميع الأجهزة.",
+                            level: 90,
+                            icon: "fa-mobile-alt"
+                        },
+                        {
+                            title: "حل المشكلات",
+                            description: "تحليل المشكلات التقنية وإيجاد حلول مبتكرة وفعالة.",
+                            level: 85,
+                            icon: "fa-lightbulb"
+                        }
+                    ]
+                },
+                experience: {
+                    badge: "خبراتي",
+                    title: "رحلة تعلمي وخبراتي",
+                    subtitle: "المسار التعليمي والمهني",
+                    items: [
+                        {
+                            date: "2024 - حتى الآن",
+                            title: "طالب تقنية معلومات",
+                            subtitle: "جامعة الحكمه",
+                            description: "الدراسة في تخصص تقنية المعلومات، والتركيز على تطوير الواجهات الأمامية وتصميم تجربة المستخدم."
+                        },
+                        {
+                            date: "2023 - 2024",
+                            title: "كاشير (خبرة عملية)",
+                            subtitle: "محل تجاري",
+                            description: "اكتساب مهارات عملية في التعامل مع العملاء وإدارة المعاملات النقدية والتعامل مع أنظمة نقاط البيع."
+                        },
+                        {
+                            date: "2022 - 2023",
+                            title: "مطور ويب مستقل",
+                            subtitle: "مشاريع شخصية",
+                            description: "العمل على مشاريع ويب شخصية وتطوير مهارات البرمجة والتصميم بشكل مستقل."
+                        }
+                    ]
+                },
+                projects: {
+                    badge: "مشاريعي",
+                    title: "أعمالي الإبداعية",
+                    subtitle: "مشاريع شخصية وتطبيقية",
+                    items: [
+                        {
+                            title: "متجر المنصوري للهواتف",
+                            description: "مشروع واجهة أمامية لمتجر إلكتروني لبيع الهواتف الذكية باستخدام React.",
+                            tags: ["React", "CSS", "JavaScript"],
+                            icon: "fa-shopping-cart"
+                        },
+                        {
+                            title: "نظام السيرة الذاتية",
+                            description: "تطبيق ويب تفاعلي لعرض السيرة الذاتية مع إمكانية تحميلها كملف PDF.",
+                            tags: ["React", "PDF", "HTML5"],
+                            icon: "fa-file-pdf"
+                        },
+                        {
+                            title: "منصة تعليمية تفاعلية",
+                            description: "تصميم وتطوير واجهة منصة تعليمية مع التركيز على تجربة المستخدم.",
+                            tags: ["UI/UX", "React", "CSS3"],
+                            icon: "fa-laptop-code"
+                        },
+                        {
+                            title: "تطبيق إدارة المهام",
+                            description: "تطبيق ويب لإدارة المهام اليومية مع واجهة مستخدم بديهية.",
+                            tags: ["JavaScript", "LocalStorage", "CSS"],
+                            icon: "fa-tasks"
+                        }
+                    ]
+                },
+                contact: {
+                    title: "لنتواصل معًا",
+                    subtitle: "أنا متاح للفرص التدريبية والمشاريع التعاونية",
+                    items: [
+                        {
+                            icon: "fa-envelope",
+                            title: "البريد الإلكتروني",
+                            value: "asim.dev@example.com"
+                        },
+                        {
+                            icon: "fa-phone",
+                            title: "رقم الهاتف",
+                            value: "+967 77x xxx xxx"
+                        },
+                        {
+                            icon: "fa-map-marker-alt",
+                            title: "الموقع",
+                            value: "تعز، الحوبان"
+                        }
+                    ]
+                },
+                buttons: {
+                    downloadCV: "تحميل السيرة الذاتية",
+                    contactMe: "اتصل بي",
+                    viewProjects: "عرض المشاريع",
+                    switchLang: "English"
+                }
+            },
+            en: {
+                nav: {
+                    logo: "Asim",
+                    links: [
+                        { name: "Home", href: "#home" },
+                        { name: "About", href: "#about" },
+                        { name: "Skills", href: "#skills" },
+                        { name: "Experience", href: "#experience" },
+                        { name: "Projects", href: "#projects" },
+                        { name: "Contact", href: "#contact" }
+                    ]
+                },
+                hero: {
+                    badge: "IT Student",
+                    title: "Asim Hafiz Abdo Qaed",
+                    subtitle: "Frontend Developer | UX Designer",
+                    description: "I'm a passionate IT student, specialized in frontend development and user experience design. I always strive to create innovative and engaging digital solutions.",
+                    stats: [
+                        { value: "2+", label: "Years Experience" },
+                        { value: "15+", label: "Projects Completed" },
+                        { value: "10+", label: "Satisfied Clients" }
+                    ]
+                },
+                about: {
+                    badge: "About Me",
+                    title: "Get to Know Me",
+                    subtitle: "Passionate about technology and digital creativity",
+                    points: [
+                        "Second-level student in **Information Technology** at Al-Hikma University.",
+                        "I have strong fundamentals in HTML, CSS, JavaScript and **React**.",
+                        "I'm developing my skills in user experience design (UI/UX).",
+                        "I'm looking for training opportunities to develop my professional capabilities and contribute to innovative projects."
+                    ]
+                },
+                skills: {
+                    badge: "My Skills",
+                    title: "Areas of Expertise",
+                    subtitle: "Skills and technologies I master",
+                    items: [
+                        {
+                            title: "Frontend Development",
+                            description: "Building interactive and attractive web interfaces using the latest technologies.",
+                            level: 85,
+                            icon: "fa-code"
+                        },
+                        {
+                            title: "User Experience Design",
+                            description: "Designing intuitive and attractive user interfaces focused on user experience.",
+                            level: 75,
+                            icon: "fa-palette"
+                        },
+                        {
+                            title: "JavaScript Development",
+                            description: "Writing clean and effective code using JavaScript and its libraries.",
+                            level: 80,
+                            icon: "fa-js"
+                        },
+                        {
+                            title: "React Development",
+                            description: "Building interactive web applications using React library.",
+                            level: 70,
+                            icon: "fa-react"
+                        },
+                        {
+                            title: "Responsive Design",
+                            description: "Ensuring excellent user experience on all devices.",
+                            level: 90,
+                            icon: "fa-mobile-alt"
+                        },
+                        {
+                            title: "Problem Solving",
+                            description: "Analyzing technical problems and finding innovative and effective solutions.",
+                            level: 85,
+                            icon: "fa-lightbulb"
+                        }
+                    ]
+                },
+                experience: {
+                    badge: "My Experience",
+                    title: "My Learning Journey",
+                    subtitle: "Educational and professional path",
+                    items: [
+                        {
+                            date: "2024 - Present",
+                            title: "IT Student",
+                            subtitle: "Al-Hikma University",
+                            description: "Studying Information Technology, focusing on frontend development and user experience design."
+                        },
+                        {
+                            date: "2023 - 2024",
+                            title: "Cashier (Practical Experience)",
+                            subtitle: "Commercial Store",
+                            description: "Gaining practical skills in customer service, cash transactions management, and POS systems."
+                        },
+                        {
+                            date: "2022 - 2023",
+                            title: "Freelance Web Developer",
+                            subtitle: "Personal Projects",
+                            description: "Working on personal web projects and independently developing programming and design skills."
+                        }
+                    ]
+                },
+                projects: {
+                    badge: "My Projects",
+                    title: "Creative Works",
+                    subtitle: "Personal and applied projects",
+                    items: [
+                        {
+                            title: "Al-Mansouri Phone Store",
+                            description: "Frontend project for an e-commerce store selling smartphones using React.",
+                            tags: ["React", "CSS", "JavaScript"],
+                            icon: "fa-shopping-cart"
+                        },
+                        {
+                            title: "CV System",
+                            description: "Interactive web application to display CV with PDF download capability.",
+                            tags: ["React", "PDF", "HTML5"],
+                            icon: "fa-file-pdf"
+                        },
+                        {
+                            title: "Interactive Learning Platform",
+                            description: "Design and development of an educational platform interface focusing on user experience.",
+                            tags: ["UI/UX", "React", "CSS3"],
+                            icon: "fa-laptop-code"
+                        },
+                        {
+                            title: "Task Management App",
+                            description: "Web application for daily task management with intuitive user interface.",
+                            tags: ["JavaScript", "LocalStorage", "CSS"],
+                            icon: "fa-tasks"
+                        }
+                    ]
+                },
+                contact: {
+                    title: "Let's Connect",
+                    subtitle: "I'm available for training opportunities and collaborative projects",
+                    items: [
+                        {
+                            icon: "fa-envelope",
+                            title: "Email",
+                            value: "asim.dev@example.com"
+                        },
+                        {
+                            icon: "fa-phone",
+                            title: "Phone",
+                            value: "+967 77x xxx xxx"
+                        },
+                        {
+                            icon: "fa-map-marker-alt",
+                            title: "Location",
+                            value: "Taiz, Al-Hawban"
+                        }
+                    ]
+                },
+                buttons: {
+                    downloadCV: "Download CV",
+                    contactMe: "Contact Me",
+                    viewProjects: "View Projects",
+                    switchLang: "العربية"
+                }
+            }
+        };
+
+        // المكونات
+        const { useState, useEffect, useRef } = React;
+
+        // شريط التنقل العائم
+        function FloatingNav({ data, onDownloadPdf, toggleLang }) {
+            const [scrolled, setScrolled] = useState(false);
+            
+            useEffect(() => {
+                const handleScroll = () => {
+                    setScrolled(window.scrollY > 50);
+                };
+                
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+            
+            return (
+                <nav className={`floating-nav ${scrolled ? 'scrolled' : ''}`}>
+                    <div className="nav-logo">
+                        <i className="fas fa-code"></i>
+                        {data.nav.logo}
+                    </div>
+                    
+                    <div className="nav-links">
+                        {data.nav.links.map((link, index) => (
+                            <a key={index} href={link.href} className="nav-link">
+                                {link.name}
+                            </a>
+                        ))}
+                    </div>
+                    
+                    <div className="nav-actions">
+                        <button className="nav-btn" onClick={toggleLang} title={data.buttons.switchLang}>
+                            <i className="fas fa-language"></i>
+                        </button>
+                        <button className="nav-btn" onClick={onDownloadPdf} title={data.buttons.downloadCV}>
+                            <i className="fas fa-download"></i>
+                        </button>
+                    </div>
+                </nav>
+            );
+        }
+
+        // القسم الرئيسي
+        function HeroSection({ data }) {
+            return (
+                <section id="home" className="hero-section">
+                    <div className="cv-container">
+                        <div className="hero-content">
+                            <div className="hero-text">
+                                <div className="hero-badge">
+                                    <i className="fas fa-rocket"></i> {data.hero.badge}
+                                </div>
+                                <h1 className="hero-title">{data.hero.title}</h1>
+                                <p className="hero-subtitle">{data.hero.subtitle}</p>
+                                <p className="hero-description">{data.hero.description}</p>
+                                
+                                <div className="hero-actions">
+                                    <a href="#projects" className="btn btn-primary">
+                                        <i className="fas fa-eye"></i>
+                                        {data.buttons.viewProjects}
+                                    </a>
+                                    <a href="#contact" className="btn btn-secondary">
+                                        <i className="fas fa-paper-plane"></i>
+                                        {data.buttons.contactMe}
+                                    </a>
+                                </div>
+                                
+                                <div className="hero-stats">
+                                    {data.hero.stats.map((stat, index) => (
+                                        <div key={index} className="stat">
+                                            <div className="stat-value">{stat.value}</div>
+                                            <div className="stat-label">{stat.label}</div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                            
+                            <div className="hero-visual">
+                                <div className="profile-container">
+                                    <div className="profile-orb">
+                                        <img src="6.png" alt={data.hero.title} className="profile-image" />
+                                        <div className="orb-ring"></div>
+                                    </div>
+                                    
+                                    <div className="floating-elements">
+                                        <div className="floating-element">
+                                            <i className="fab fa-html5"></i>
+                                        </div>
+                                        <div className="floating-element">
+                                            <i className="fab fa-css3-alt"></i>
+                                        </div>
+                                        <div className="floating-element">
+                                            <i className="fab fa-js"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // قسم النبذة الشخصية
+        function AboutSection({ data }) {
+            return (
+                <section id="about" className="section">
+                    <div className="cv-container">
+                        <div className="section-header">
+                            <div className="section-badge">{data.about.badge}</div>
+                            <h2 className="section-title">{data.about.title}</h2>
+                            <p className="section-subtitle">{data.about.subtitle}</p>
+                        </div>
+                        
+                        <div className="about-points-container">
+                            {data.about.points.map((point, index) => (
+                                <div key={index} className="skill-card">
+                                    <div className="skill-icon">
+                                        <i className="fas fa-user-check"></i>
+                                    </div>
+                                    <h3 className="skill-title">نقطة التركيز {index + 1}</h3>
+                                    <p className="skill-description" dangerouslySetInnerHTML={{ __html: point }}></p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // قسم المهارات
+        function SkillsSection({ data }) {
+            return (
+                <section id="skills" className="section">
+                    <div className="cv-container">
+                        <div className="section-header">
+                            <div className="section-badge">{data.skills.badge}</div>
+                            <h2 className="section-title">{data.skills.title}</h2>
+                            <p className="section-subtitle">{data.skills.subtitle}</p>
+                        </div>
+                        
+                        <div className="skills-grid">
+                            {data.skills.items.map((skill, index) => (
+                                <div key={index} className="skill-card">
+                                    <div className="skill-icon">
+                                        <i className={`fas ${skill.icon}`}></i>
+                                    </div>
+                                    <h3 className="skill-title">{skill.title}</h3>
+                                    <p className="skill-description">{skill.description}</p>
+                                    <div className="skill-level">
+                                        <div 
+                                            className="skill-progress" 
+                                            style={{ width: `${skill.level}%` }}
+                                        ></div>
+                                    </div>
+                                    <div className="skill-percent">{skill.level}%</div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // قسم الخبرات
+      
+        // قسم الخبرات
+        function ExperienceSection({ data }) {
+            return (
+                <section id="experience" className="section">
+                    <div className="cv-container">
+                        <div className="section-header">
+                            <div className="section-badge">{data.experience.badge}</div>
+                            <h2 className="section-title">{data.experience.title}</h2>
+                            <p className="section-subtitle">{data.experience.subtitle}</p>
+                        </div>
+                        
+                        <div className="timeline">
+                            {data.experience.items.map((item, index) => (
+                                <div key={index} className="timeline-item">
+                                    <div className="timeline-content">
+                                        <span className="timeline-date">{item.date}</span>
+                                        <h3 className="timeline-title">{item.title}</h3>
+                                        <p className="timeline-subtitle">{item.subtitle}</p>
+                                        <p className="timeline-description">{item.description}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // قسم المشاريع
+        function ProjectsSection({ data }) {
+            return (
+                <section id="projects" className="section">
+                    <div className="cv-container">
+                        <div className="section-header">
+                            <div className="section-badge">{data.projects.badge}</div>
+                            <h2 className="section-title">{data.projects.title}</h2>
+                            <p className="section-subtitle">{data.projects.subtitle}</p>
+                        </div>
+                        
+                        <div className="projects-grid">
+                            {data.projects.items.map((project, index) => (
+                                <div key={index} className="project-card">
+                                    <div className="project-image">
+                                        <i className={`fas ${project.icon}`}></i>
+                                        <div className="project-overlay">
+                                            <div className="project-actions">
+                                                <a href="#" className="project-action">
+                                                    <i className="fas fa-eye"></i>
+                                                </a>
+                                                <a href="#" className="project-action">
+                                                    <i className="fas fa-code"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="project-content">
+                                        <h3 className="project-title">{project.title}</h3>
+                                        <p className="project-description">{project.description}</p>
+                                        <div className="project-tags">
+                                            {project.tags.map((tag, i) => (
+                                                <span key={i} className="project-tag">{tag}</span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // قسم الاتصال
+        function ContactSection({ data }) {
+            return (
+                <section id="contact" className="section">
+                    <div className="cv-container">
+                        <div className="contact-section">
+                            <h2 className="contact-title">{data.contact.title}</h2>
+                            <p className="contact-subtitle">{data.contact.subtitle}</p>
+                            
+                            <div className="contact-info">
+                                {data.contact.items.map((item, index) => (
+                                    <div key={index} className="contact-item">
+                                        <div className="contact-icon">
+                                            <i className={`fas ${item.icon}`}></i>
+                                        </div>
+                                        <div className="contact-details">
+                                            <h4>{item.title}</h4>
+                                            <p>{item.value}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                            
+                            <div className="social-links">
+                                <a href="#" className="social-link">
+                                    <i className="fab fa-github"></i>
+                                </a>
+                                <a href="#" className="social-link">
+                                    <i className="fab fa-linkedin"></i>
+                                </a>
+                                <a href="#" className="social-link">
+                                    <i className="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" className="social-link">
+                                    <i className="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // التذييل
+        function Footer() {
+            return (
+                <footer className="footer">
+                    <div className="cv-container">
+                        <p>© 2023 عاصم حافظ عبده قائد. جميع الحقوق محفوظة.</p>
+                    </div>
+                </footer>
+            );
+        }
+
+        // التطبيق الرئيسي
+        function App() {
+            const [lang, setLang] = useState('ar');
+            const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
+            const cvContainerRef = useRef(null);
+            
+            const currentData = data[lang];
+            
+            const toggleLang = () => {
+                setLang(prevLang => prevLang === 'ar' ? 'en' : 'ar');
+            };
+            
+            const handleDownloadPdf = () => {
+                setIsGeneratingPdf(true);
+                const fileName = `${currentData.hero.title}_CV_${lang.toUpperCase()}.pdf`;
+                
+                setTimeout(() => {
+                    const input = cvContainerRef.current;
+                    html2canvas(input, {
+                        scale: 2,
+                        useCORS: true,
+                        scrollY: -window.scrollY,
+                        backgroundColor: '#0F0F1B'
+                    }).then((canvas) => {
+                        const imgData = canvas.toDataURL('image/jpeg', 1.0);
+                        const pdf = new jspdf.jsPDF({
+                            orientation: 'p',
+                            unit: 'mm',
+                            format: 'a4'
+                        });
+                        const imgProps = pdf.getImageProperties(imgData);
+                        const pdfWidth = pdf.internal.pageSize.getWidth();
+                        const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+                        pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight);
+                        pdf.save(fileName);
+                        setIsGeneratingPdf(false);
+                    });
+                }, 100);
+            };
+            
+            useEffect(() => {
+                // تهيئة الجسيمات المتحركة
+                if (window.particlesJS) {
+                    window.particlesJS('particles-js', {
+                        particles: {
+                            number: { value: 80, density: { enable: true, value_area: 800 } },
+                            color: { value: "#6C63FF" },
+                            shape: { type: "circle" },
+                            opacity: { value: 0.5, random: true },
+                            size: { value: 3, random: true },
+                            line_linked: {
+                                enable: true,
+                                distance: 150,
+                                color: "#6C63FF",
+                                opacity: 0.2,
+                                width: 1
+                            },
+                            move: {
+                                enable: true,
+                                speed: 2,
+                                direction: "none",
+                                random: true,
+                                straight: false,
+                                out_mode: "out",
+                                bounce: false
+                            }
+                        },
+                        interactivity: {
+                            detect_on: "canvas",
+                            events: {
+                                onhover: { enable: true, mode: "repulse" },
+                                onclick: { enable: true, mode: "push" },
+                                resize: true
+                            }
+                        },
+                        retina_detect: true
+                    });
+                }
+                
+                // ضبط اتجاه الصفحة واللغة
+                const bodyTag = document.getElementById('body-tag');
+                const htmlTag = document.getElementsByTagName('html')[0];
+                
+                bodyTag.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+                bodyTag.setAttribute('lang', lang);
+                htmlTag.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+                htmlTag.setAttribute('lang', lang);
+            }, [lang]);
+            
+            return (
+                <div className={isGeneratingPdf ? 'pdf-generating' : ''} ref={cvContainerRef}>
+                    <FloatingNav 
+                        data={currentData}
+                        onDownloadPdf={handleDownloadPdf}
+                        toggleLang={toggleLang}
+                    />
+                    
+                    <HeroSection data={currentData} />
+                    <AboutSection data={currentData} />
+                    <SkillsSection data={currentData} />
+                    <ExperienceSection data={currentData} />
+                    <ProjectsSection data={currentData} />
+                    <ContactSection data={currentData} />
+                    <Footer />
+                    
+                    {isGeneratingPdf && (
+                        <div className="pdf-notification">
+                            <i className="fas fa-spinner fa-spin"></i>
+                            {lang === 'ar' ? 'يتم الآن تجهيز السيرة الذاتية...' : 'Generating CV now...'}
+                        </div>
+                    )}
+                </div>
+            );
+        }
+        
+        // تشغيل التطبيق
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
